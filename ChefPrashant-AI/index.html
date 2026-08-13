@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChefPrashant AI — Your Ingredients. Your Taste. Your AI Chef.</title>
+  <meta name="description" content="ChefPrashant AI recommends meals from the ingredients you already have.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="chef-icon">♨</span>
+      <span>Food<span>Genie</span><small>AI</small></span>
+    </a>
+    <nav>
+      <a class="active" href="#dashboard">Dashboard</a>
+      <a href="#discover">Discover</a>
+      <a href="#challenge">Challenge</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button>
+  </header>
+
+  <main id="dashboard">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">AI FOOD DISCOVERY</p>
+        <h1>Welcome, <span>Chef!</span> 👋</h1>
+        <p class="hero-copy">Tell ChefPrashant what you have, how you feel, and how much time you have. We'll find the best food ideas for you.</p>
+      </div>
+      <div class="hero-food">
+        <div class="hero-orb">🍛</div>
+      </div>
+    </section>
+
+    <section class="control-grid">
+      <article class="control-card">
+        <div class="control-top"><span class="control-icon green">🥕</span><span class="status-dot"></span></div>
+        <h3>What do you have?</h3>
+        <p>Add the ingredients available in your kitchen.</p>
+        <div class="ingredient-input">
+          <input id="ingredientInput" placeholder="e.g. chicken, rice, tomato">
+          <button id="addIngredient">Add</button>
+        </div>
+        <div class="chips" id="ingredientChips"></div>
+      </article>
+
+      <article class="control-card">
+        <div class="control-top"><span class="control-icon purple">😊</span></div>
+        <h3>Your mood</h3>
+        <p>Choose the kind of food you're craving.</p>
+        <select id="mood">
+          <option value="hungry">Very hungry</option>
+          <option value="comfort">Comfort food</option>
+          <option value="spicy">Craving something spicy</option>
+          <option value="quick">Quick & easy</option>
+          <option value="healthy">Light & balanced</option>
+          <option value="party">Party / sharing</option>
+        </select>
+      </article>
+
+      <article class="control-card">
+        <div class="control-top"><span class="control-icon orange">⏱</span></div>
+        <h3>Max cooking time</h3>
+        <p>How much time do you have?</p>
+        <select id="time">
+          <option value="15">15 minutes</option>
+          <option value="30" selected>30 minutes</option>
+          <option value="45">45 minutes</option>
+          <option value="60">1 hour</option>
+          <option value="90">90+ minutes</option>
+        </select>
+      </article>
+
+      <article class="control-card">
+        <div class="control-top"><span class="control-icon red">🌶</span></div>
+        <h3>Taste preference</h3>
+        <p>Choose your preferred flavor profile.</p>
+        <select id="taste">
+          <option value="balanced">Balanced</option>
+          <option value="spicy">Spicy</option>
+          <option value="mild">Mild</option>
+          <option value="tangy">Tangy</option>
+          <option value="creamy">Creamy</option>
+          <option value="crispy">Crispy</option>
+        </select>
+      </article>
+    </section>
+
+    <section class="action-row">
+      <button class="primary-btn" id="discoverBtn">✨ Discover Food Ideas</button>
+      <button class="secondary-btn" id="surpriseBtn">🎲 Surprise Me</button>
+      <button class="secondary-btn" id="challengeBtn">🏆 Chef Challenge</button>
+    </section>
+
+    <section id="discover" class="results-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PERSONALIZED FOR YOU</p>
+          <h2 id="resultTitle">Top Food Ideas</h2>
+        </div>
+        <span class="result-note" id="resultNote">Add ingredients and discover your matches.</span>
+      </div>
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>ChefPrashant is thinking about your ingredients...</p>
+      </div>
+      <div id="foodGrid" class="food-grid"></div>
+    </section>
+
+    <section id="details" class="details-section hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RECIPE INSIGHT</p>
+          <h2 id="detailName">Food</h2>
+        </div>
+        <button class="secondary-btn" id="closeDetails">← Back</button>
+      </div>
+      <div class="detail-grid">
+        <div class="image-panel">
+          <div id="foodImage" class="food-image-placeholder">🍽️</div>
+          <button class="primary-btn full" id="imageBtn">📸 Generate AI Food Photo</button>
+          <p class="tiny">The image is AI-generated and is a visual representation of the dish.</p>
+        </div>
+        <div class="recipe-panel">
+          <div class="meta-row" id="detailMeta"></div>
+          <p id="detailDescription"></p>
+          <div class="two-col">
+            <div>
+              <h3>Ingredients</h3>
+              <ul id="detailIngredients"></ul>
+            </div>
+            <div>
+              <h3>Good about this dish</h3>
+              <ul id="detailGood" class="good-list"></ul>
+            </div>
+          </div>
+          <div>
+            <h3>Things to consider</h3>
+            <ul id="detailConsider" class="consider-list"></ul>
+          </div>
+          <h3>How to prepare</h3>
+          <ol id="detailSteps"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="challenge" class="challenge-section">
+      <div class="challenge-copy">
+        <p class="eyebrow">CHEF CHALLENGE</p>
+        <h2>Can you create something amazing?</h2>
+        <p>Give ChefPrashant a few ingredients and a time limit. We'll create a mini cooking challenge for you.</p>
+        <button class="primary-btn" id="startChallenge">Start Challenge</button>
+      </div>
+      <div id="challengeResult" class="challenge-card">
+        <span>🏆</span>
+        <h3>Today's challenge is waiting</h3>
+        <p>Click “Start Challenge” to generate one.</p>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <div>
+        <p class="eyebrow">ABOUT CHEFPRASHANT</p>
+        <h2>Your kitchen, powered by AI.</h2>
+      </div>
+      <p>ChefPrashant uses your available ingredients, preferences and time to recommend dishes. It does not need a database for the core experience. Favorites are stored only in your browser.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
